@@ -13,12 +13,17 @@ ROAST = (
 
 
 def main() -> None:
+    text = ROAST + "\n"
+    if not 1 <= len(text) <= 160:
+        raise SystemExit(f"roast is {len(text)} chars, outside the 1-160 gate")
+    if ROAST.count(".") != 1 or "\n" in ROAST:
+        raise SystemExit("roast must be exactly one sentence on one line")
     output = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     parent = os.path.dirname(output)
     if parent:
         os.makedirs(parent, exist_ok=True)
     with open(output, "w", encoding="utf-8") as f:
-        f.write(ROAST + "\n")
+        f.write(text)
     print(ROAST)
 
 
