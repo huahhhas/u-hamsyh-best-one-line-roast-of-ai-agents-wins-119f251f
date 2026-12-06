@@ -1,0 +1,1 @@
+Every 'autonomous' agent is just a chatbot with a to-do list, a credit card, and a human on call to click 'yes' every forty seconds.
